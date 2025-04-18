@@ -1,4 +1,7 @@
 const express = require('express');
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./swagger');
+
 const app = express();
 require('dotenv').config();
 
@@ -14,6 +17,8 @@ app.use(`/crops`, cropRoutes);
 app.use(`/diseases`, diseaseRoutes);
 app.use(`/pests`, pestRoutes);
 app.use(`/predators`, predatorRoutes);
+
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
