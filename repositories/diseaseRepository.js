@@ -2,21 +2,6 @@ const db = require('../db');
 
 async function getAllDiseasesBasic() {
     const [rows] = await db.query(`
-        SELECT
-            disease.id,
-            disease.name,
-            'disease' AS type,
-            NULL AS characteristic,
-            disease.description,
-            images.url AS image
-        FROM disease
-        LEFT JOIN images ON disease.imageId = images.id
-        `);
-    return rows;
-}
-
-async function getAllDiseasesBasic() {
-    const [rows] = await db.query(`
       SELECT
         disease.id,
         disease.name,

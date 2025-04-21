@@ -1,4 +1,5 @@
 const express = require('express');
+const cors = require('cors');
 const swaggerUi = require('swagger-ui-express');
 const swaggerSpec = require('./swagger');
 
@@ -12,6 +13,7 @@ const pestRoutes = require('./routes/pestRoutes');
 const predatorRoutes = require('./routes/predatorRoutes');
 
 app.use(express.json());
+app.use(cors());
 
 app.use(`/crops`, cropRoutes);
 app.use(`/diseases`, diseaseRoutes);

@@ -20,6 +20,7 @@ async function getCropDetails(id) {
     return crop;
 }
 
+
 module.exports = {
     getAllCropsBasic,
     getCropDetails,
