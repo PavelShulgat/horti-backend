@@ -23,7 +23,19 @@ async function getDiseaseById(req, res) {
     }
 }
 
+async function getDiseasesByCharacteristic(req, res) {
+    try {
+        const characteristic = req.params.characteristic;
+        const diseases = await diseaseService.getDiseasesByCharacteristic(characteristic);
+        res.json(diseases);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Error retrieving diseases by characteristic' });
+    }
+}
+
 module.exports = {
     getAllDiseases,
     getDiseaseById,
+    getDiseasesByCharacteristic,
 };

@@ -29,7 +29,13 @@ async function getDiseaseDetails(id) {
     return disease;
 }
 
+async function getDiseasesByCharacteristic(characteristic) {
+    const diseases = await diseaseRepository.getByCharacteristic(characteristic);
+    return diseases.map(diseaseData => new Disease(diseaseData));
+}
+
 module.exports = {
     getAllDiseasesBasic,
     getDiseaseDetails,
+    getDiseasesByCharacteristic,
 };
