@@ -23,7 +23,18 @@ async function getPestById(req, res) {
     }
 }
 
+async function getPestsByCharacteristic(req, res) {
+    try {
+        const pests = await pestService.getPestsByCharacteristic(req.params.characteristic);
+        res.json(pests);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Error retrieving pests by characteristic' });
+    }
+}
+
 module.exports = {
     getAllPests,
     getPestById,
+    getPestsByCharacteristic,
 };

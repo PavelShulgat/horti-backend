@@ -1,22 +1,37 @@
+const Pest = require('../models/Pest');
 const pestRepository = require('../repositories/pestRepository');
 
 async function getAllPestsBasic() {
-    return await pestRepository.getAllPestsBasic();
+    const pests = await pestRepository.getAllPestsBasic();
+    return pests.map(pestData => new Pest(pestData));
 }
 
 async function getPestDetails(id) {
-    const pest = await pestRepository.getPestById(id);
-    if (!pest) return null;
+    const pestData = await pestRepository.getPestById(id);
+    if (!pestData) return null;
 
-    pest.stages = await pestRepository.getPestStages(pest.id);
-    pest.prevention = await pestRepository.getPreventionForPest(pest.id);
-    pest.remedy = await pestRepository.getRemediesForPest(pest.id);
-    pest.affectedCrops = await pestRepository.getAffectedCrops(pest.id);
+    const pest = new Pest(pestData);
+
+    const stages = await pestRepository.getPestStages(pest.id);
+    const prevention = await pestRepository.getPreventionForPest(pest.id);
+    const remedy = await pestRepository.getRemediesForPest(pest.id);
+    const affectedCrops = await pestRepository.getAffectedCrops(pest.id);
+
+    pest.setStages(stages);
+    pest.setPrevention(prevention);
+    pest.setRemedy(remedy);
+    pest.setAffectedCrops(affectedCrops);
 
     return pest;
+}
+
+async function getPestsByCharacteristic(characteristic) {
+    const pests = await pestRepository.getByCharacteristic(characteristic);
+    return pests.map(pestData => new Pest(pestData));
 }
 
 module.exports = {
     getAllPestsBasic,
     getPestDetails,
+    getPestsByCharacteristic,
 };

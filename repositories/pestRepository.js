@@ -82,6 +82,22 @@ async function getAffectedCrops(id) {
     return rows;
 }
 
+async function getByCharacteristic(characteristic) {
+  const [rows] = await db.query(`
+    SELECT
+      pest.id,
+      pest.name,
+      'pest' AS type,
+      pest.characteristic,
+      pest.description,
+      images.url AS image
+    FROM pest
+    LEFT JOIN images ON pest.imageId = images.id
+    WHERE pest.characteristic = ?;
+  `, [characteristic]);
+  return rows;
+}
+
 module.exports = {
     getAllPestsBasic,
     getPestById,
@@ -89,4 +105,5 @@ module.exports = {
     getPreventionForPest,
     getRemediesForPest,
     getAffectedCrops,
+    getByCharacteristic,
 };
