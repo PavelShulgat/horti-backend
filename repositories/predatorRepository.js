@@ -37,11 +37,11 @@ async function getPredatorById(id) {
 async function getPredatorStages(id) {
     const [rows] = await db.query(`
       SELECT
-        name,
-        minLength,
-        maxLength,
+        ps.name,
+        ps.minLength,
+        ps.maxLength,
         c.name AS color,
-        location,
+        ps.location,
         i.url AS image
       FROM predator_stage ps
       LEFT JOIN color c ON ps.colorId = c.id
@@ -83,7 +83,7 @@ async function getSymptomsCaused(id) {
         s.description AS symptom
       FROM predator_symptom psym
       JOIN pest_stage ps ON psym.pestStage = ps.id
-      JOIN symptom s ON psym.symptomId = s.id
+      LEFT JOIN symptom s ON psym.symptomId = s.id
       WHERE psym.predatorId = ?;
     `, [id]);
     return rows;

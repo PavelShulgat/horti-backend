@@ -13,12 +13,16 @@ class Pest {
         this.prevention = [];
         this.remedy = [];
         this.affectedCrops = [];
+        this.climate = [];
+        this.feed = [];
     }
 
     setStages(data) { this.stages = data; }
     setPrevention(data) { this.prevention = data; }
     setRemedy(data) { this.remedy = data; }
     setAffectedCrops(data) { this.affectedCrops = data; }
+    setClimate(data) { this.climate = data; }
+    setFeed(data) { this.feed = data; }
 }
 
 module.exports = Pest;

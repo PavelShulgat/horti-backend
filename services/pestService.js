@@ -16,11 +16,15 @@ async function getPestDetails(id) {
     const prevention = await pestRepository.getPreventionForPest(pest.id);
     const remedy = await pestRepository.getRemediesForPest(pest.id);
     const affectedCrops = await pestRepository.getAffectedCrops(pest.id);
+    const climate = await pestRepository.getPestClimate(pest.id);
+    const feed = await pestRepository.getPestFeed(pest.id);
 
     pest.setStages(stages);
     pest.setPrevention(prevention);
     pest.setRemedy(remedy);
     pest.setAffectedCrops(affectedCrops);
+    pest.setClimate(climate);
+    pest.setFeed(feed);
 
     return pest;
 }

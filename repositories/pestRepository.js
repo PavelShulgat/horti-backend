@@ -82,6 +82,25 @@ async function getAffectedCrops(id) {
     return rows;
 }
 
+async function getPestClimate(id) {
+  const [rows] = await db.query(`
+    SELECT c.climate
+    FROM pest_climate pc
+    JOIN climate c ON pc.climateId = c.id
+    WHERE pc.pestId = ?;
+  `, [id]);
+  return rows.map(r => r.climate);
+}
+
+async function getPestFeed(id) {
+  const [rows] = await db.query(`
+    SELECT pf.feed
+    FROM pest_feed pf
+    WHERE pf.pestId = ?;
+    `, [id]);
+    return rows.map(r => r.feed);
+}
+
 async function getByCharacteristic(characteristic) {
   const [rows] = await db.query(`
     SELECT
@@ -106,4 +125,6 @@ module.exports = {
     getRemediesForPest,
     getAffectedCrops,
     getByCharacteristic,
+    getPestClimate,
+    getPestFeed,
 };
